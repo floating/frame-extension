@@ -13,7 +13,12 @@ const inject = `
     script.setAttribute('type', 'text/javascript')
     script.innerText = frame
     script.onload = function () { this.remove() }
-    document.head ? document.head.prepend(script) : document.documentElement.prepend(script)
+    const addScript = () => {
+      const target = document.head || document.body
+      if (target) target.prepend(script)
+    }
+    if (document.readyState !== 'loading') addScript()
+    else document.addEventListener('DOMContentLoaded', addScript)
   } catch (e) {
     console.log(e)
   }
